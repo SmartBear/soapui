@@ -65,7 +65,7 @@
         <exec-maven-plugin-version>3.0.0</exec-maven-plugin-version>
         <xmlbeans-maven-plugin-version>2.3.5-sb-fixed</xmlbeans-maven-plugin-version>
         <!-- org.openjfx-->
-        <javafx.version>17.0.21</javafx.version>
+        <javafx.version>25.0.5</javafx.version>
         <javafx-base-version>${javafx.version}</javafx-base-version>
         <javafx-controls-version>${javafx.version}</javafx-controls-version>
         <javafx-graphics-version>${javafx.version}</javafx-graphics-version>
