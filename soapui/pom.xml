@@ -22,6 +22,11 @@
 
     <properties>
         <not-going-to-be-commons-ssl.version>0.3.20</not-going-to-be-commons-ssl.version>
+        <!-- Both macOS JavaFX variants are bundled; the one matching the build machine's
+             architecture must come first on the classpath, otherwise JavaFX extracts
+             native libraries for the wrong CPU. See the mac-aarch64 profile below. -->
+        <javafx.mac.classifier.primary>mac</javafx.mac.classifier.primary>
+        <javafx.mac.classifier.secondary>mac-aarch64</javafx.mac.classifier.secondary>
     </properties>
     <build>
         <resources>
@@ -263,13 +268,13 @@
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-base</artifactId>
             <version>${javafx-base-version}</version>
-            <classifier>mac</classifier>
+            <classifier>${javafx.mac.classifier.primary}</classifier>
         </dependency>
-                <dependency>
+        <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-base</artifactId>
             <version>${javafx-base-version}</version>
-            <classifier>mac-aarch64</classifier>
+            <classifier>${javafx.mac.classifier.secondary}</classifier>
         </dependency>
 
         <dependency>
@@ -288,13 +293,13 @@
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
             <version>${javafx-controls-version}</version>
-            <classifier>mac</classifier>
+            <classifier>${javafx.mac.classifier.primary}</classifier>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
             <version>${javafx-controls-version}</version>
-            <classifier>mac-aarch64</classifier>
+            <classifier>${javafx.mac.classifier.secondary}</classifier>
         </dependency>
 
         <dependency>
@@ -313,13 +318,13 @@
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-graphics</artifactId>
             <version>${javafx-graphics-version}</version>
-            <classifier>mac</classifier>
+            <classifier>${javafx.mac.classifier.primary}</classifier>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-graphics</artifactId>
             <version>${javafx-graphics-version}</version>
-            <classifier>mac-aarch64</classifier>
+            <classifier>${javafx.mac.classifier.secondary}</classifier>
         </dependency>
 
         <dependency>
@@ -338,13 +343,13 @@
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-media</artifactId>
             <version>${javafx-media-version}</version>
-            <classifier>mac</classifier>
+            <classifier>${javafx.mac.classifier.primary}</classifier>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-media</artifactId>
             <version>${javafx-media-version}</version>
-            <classifier>mac-aarch64</classifier>
+            <classifier>${javafx.mac.classifier.secondary}</classifier>
         </dependency>
 
         <dependency>
@@ -363,13 +368,13 @@
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-web</artifactId>
             <version>${javafx-web-version}</version>
-            <classifier>mac</classifier>
+            <classifier>${javafx.mac.classifier.primary}</classifier>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-web</artifactId>
             <version>${javafx-web-version}</version>
-            <classifier>mac-aarch64</classifier>
+            <classifier>${javafx.mac.classifier.secondary}</classifier>
         </dependency>
 
         <dependency>
@@ -388,13 +393,13 @@
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-swing</artifactId>
             <version>${javafx-swing-version}</version>
-            <classifier>mac</classifier>
+            <classifier>${javafx.mac.classifier.primary}</classifier>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-swing</artifactId>
             <version>${javafx-swing-version}</version>
-            <classifier>mac-aarch64</classifier>
+            <classifier>${javafx.mac.classifier.secondary}</classifier>
         </dependency>
 
         <!-- Jetty -->
@@ -852,5 +857,21 @@
 
 
     </dependencies>
+
+    <profiles>
+        <profile>
+            <id>mac-aarch64</id>
+            <activation>
+                <os>
+                    <family>mac</family>
+                    <arch>aarch64</arch>
+                </os>
+            </activation>
+            <properties>
+                <javafx.mac.classifier.primary>mac-aarch64</javafx.mac.classifier.primary>
+                <javafx.mac.classifier.secondary>mac</javafx.mac.classifier.secondary>
+            </properties>
+        </profile>
+    </profiles>
 
 </project>
