@@ -626,13 +626,13 @@
             <version>${commons-codec.version}</version> <!--HttpClient with version 4.5.5 and higher needs minimum 1.10 version-->
         </dependency>
         <dependency>
-            <groupId>org.codehaus.groovy</groupId>
+            <groupId>org.apache.groovy</groupId>
             <artifactId>groovy-all</artifactId>
             <version>${groovy-all.version}</version>
             <type>pom</type>
         </dependency>
         <dependency>
-            <groupId>org.codehaus.groovy</groupId>
+            <groupId>org.apache.groovy</groupId>
             <artifactId>groovy-dateutil</artifactId>
             <version>${groovy-all.version}</version>
         </dependency>
@@ -663,8 +663,8 @@
         </dependency>
         <dependency>
             <groupId>org.bouncycastle</groupId>
-            <artifactId>bcprov-jdk15on</artifactId>
-            <version>${org-bouncycastle-bcprov-jdk15on-version}</version>
+            <artifactId>bcprov-jdk18on</artifactId>
+            <version>${org-bouncycastle-bcprov-jdk18on-version}</version>
         </dependency>
         <dependency>
             <groupId>jtidy</groupId>

@@ -299,11 +299,10 @@ public class MonitorPanel extends JPanel {
     private class GCAction extends AbstractAction {
         private GCAction() {
             super("Run GC");
-            putValue(SHORT_DESCRIPTION, "Runs finalization and garbage collector");
+            putValue(SHORT_DESCRIPTION, "Runs garbage collector");
         }
 
         public void actionPerformed(ActionEvent e) {
-            System.runFinalization();
             Runtime.getRuntime().gc();
         }
     }
