@@ -36,7 +36,7 @@ By downloading our software, you agree to our [license](https://www.soapui.org/d
 
 ### Prerequisites
 
-* [OpenJDK 17](https://openjdk.java.net/projects/jdk/17/)
+* [OpenJDK 25](https://openjdk.org/projects/jdk/25/)
 * [Maven (version 3.6.3 or later)](http://maven.apache.org/)
 * [Git (version 1.8 or later)](http://git-scm.com)
 

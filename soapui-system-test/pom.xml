@@ -42,7 +42,7 @@
                     <dependency>
                         <groupId>org.apache.maven.surefire</groupId>
                         <artifactId>surefire-junit47</artifactId>
-                        <version>3.5.1</version>
+                        <version>${maven-surefire-plugin-version}</version>
                     </dependency>
                 </dependencies>
             </plugin>

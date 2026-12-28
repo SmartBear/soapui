@@ -352,24 +352,48 @@
             <artifactId>javafx-web</artifactId>
             <version>${javafx-web-version}</version>
             <classifier>win</classifier>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.openjfx</groupId>
+                    <artifactId>jdk-jsobject</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-web</artifactId>
             <version>${javafx-web-version}</version>
             <classifier>linux</classifier>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.openjfx</groupId>
+                    <artifactId>jdk-jsobject</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-web</artifactId>
             <version>${javafx-web-version}</version>
             <classifier>mac</classifier>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.openjfx</groupId>
+                    <artifactId>jdk-jsobject</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-web</artifactId>
             <version>${javafx-web-version}</version>
             <classifier>mac-aarch64</classifier>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.openjfx</groupId>
+                    <artifactId>jdk-jsobject</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <dependency>
@@ -634,8 +658,8 @@
         </dependency>
         <dependency>
             <groupId>org.bouncycastle</groupId>
-            <artifactId>bcprov-jdk15on</artifactId>
-            <version>${org-bouncycastle-bcprov-jdk15on-version}</version>
+            <artifactId>bcprov-jdk18on</artifactId>
+            <version>${org-bouncycastle-bcprov-jdk18on-version}</version>
         </dependency>
         <dependency>
             <groupId>jtidy</groupId>

@@ -1,4 +1,4 @@
-FROM ubuntu:20.04 AS basic
+FROM ubuntu:24.04 AS basic
 
 RUN set -eux; \
 	apt-get update; \
@@ -32,7 +32,7 @@ RUN chmod 755 ./RunProject.sh
 
 ENTRYPOINT $WORKDIR/EntryPoint.sh
 
-FROM ubuntu:20.04
+FROM ubuntu:24.04
 
 RUN set -eux; \
 	apt-get update; \
