@@ -28,7 +28,7 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <requireMavenVersion-value>3.6.3</requireMavenVersion-value>
         <maxJdkVersion-value>25</maxJdkVersion-value>
-        <java.release>25</java.release>
+        <java.release>9</java.release>
 
         <!-- Custom properties -->
         <assembly.build.directory>${project.build.directory}/assemblies</assembly.build.directory>
