@@ -185,6 +185,9 @@
                   ${installer.build.directory}/${project.name.visible}-x64-${project.version}.sh
                 </file>
                 <file>
+                  ${installer.build.directory}/${project.name.visible}-arm64-${project.version}.sh
+                </file>
+                <file>
                   ${installer.build.directory}/${project.name.visible}-x64-${project.version}.dmg
                 </file>
                 <file>
