@@ -296,8 +296,8 @@ public class SoapUI {
     static {
         try {
             Platform.setImplicitExit(false);
-        } catch (NoClassDefFoundError e) {
-            log.warn("Could not find jfxrt.jar. Internal browser will be disabled.");
+        } catch (NoClassDefFoundError | UnsupportedClassVersionError e) {
+            log.warn("Could not load JavaFX. Internal browser will be disabled. Cause: " + e);
             System.setProperty(BROWSER_DISABLED_SYSTEM_PROPERTY, Boolean.TRUE.toString());
         }
     }

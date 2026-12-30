@@ -16,6 +16,7 @@
       <variable name="MAC_CERT_PATH" />
       <variable name="CERT_PATH" />
       <variable name="HERMES_INSTALLER" />
+      <variable name="JAVAFX_NATIVE_ACCESS_MODULES" />
     </variables>
     <codeSigning macEnabled="true" macPkcs12File="${compiler:MAC_CERT_PATH}" windowsPkcs12File="${compiler:CERT_PATH}">
       <macAdditionalBinaries>
@@ -30,7 +31,7 @@
         <entry>jline-*</entry>
       </macSearchedJars>
     </codeSigning>
-    <jreBundles jdkProviderId="Liberica" release="17/17.0.12+10" />
+    <jreBundles jdkProviderId="Liberica" release="25/25.0.5.1+5" />
   </application>
   <files>
     <filesets>
@@ -926,7 +927,7 @@
                 <serializedBean>
                   <property name="launcherId" type="string">64</property>
                   <property name="macosVmOptionsType" type="enum" class="com.install4j.runtime.beans.actions.misc.MacosVmOptionsType" value="OUTER" />
-                  <property name="vmOptions" type="array" elementType="string" length="48">
+                  <property name="vmOptions" type="array" elementType="string" length="49">
                     <element index="0">-XX:MinHeapFreeRatio=20</element>
                     <element index="1">-XX:MaxHeapFreeRatio=40</element>
                     <element index="2">-Xms128m</element>
@@ -975,6 +976,7 @@
                     <element index="45">jdk.jdi/com.sun.jdi=ALL-UNNAMED</element>
                     <element index="46">--add-opens</element>
                     <element index="47">java.prefs/java.util.prefs=ALL-UNNAMED</element>
+                    <element index="48">--enable-native-access=ALL-UNNAMED${compiler:JAVAFX_NATIVE_ACCESS_MODULES}</element>
                   </property>
                 </serializedBean>
               </action>
@@ -2436,7 +2438,7 @@
               <action id="8011" beanClass="com.install4j.runtime.beans.actions.misc.AddVmOptionsAction" actionElevationType="elevated">
                 <serializedBean>
                   <property name="launcherId" type="string">7979</property>
-                  <property name="vmOptions" type="array" elementType="string" length="48">
+                  <property name="vmOptions" type="array" elementType="string" length="49">
                     <element index="0">-XX:MinHeapFreeRatio=20</element>
                     <element index="1">-XX:MaxHeapFreeRatio=40</element>
                     <element index="2">-Xms128m</element>
@@ -2485,6 +2487,7 @@
                     <element index="45">jdk.jdi/com.sun.jdi=ALL-UNNAMED</element>
                     <element index="46">--add-opens</element>
                     <element index="47">java.prefs/java.util.prefs=ALL-UNNAMED</element>
+                    <element index="48">--enable-native-access=ALL-UNNAMED</element>
                   </property>
                 </serializedBean>
               </action>
@@ -2927,6 +2930,39 @@
       <variables>
         <variable name="32-BIT-INSTALLER" value="false" />
       </variables>
+    </unixInstaller>
+    <unixInstaller name="Unix Installer arm64" id="8100" mediaFileName="SoapUI-arm64-${compiler:VERSION_NUMBER}" installDir="SmartBear/SoapUI-${compiler:VERSION_NUMBER}">
+      <excludedLaunchers>
+        <launcher id="7979" />
+      </excludedLaunchers>
+      <excludedBeans>
+        <bean refId="7981" />
+      </excludedBeans>
+      <exclude>
+        <entry filesetId="1658" />
+        <entry filesetId="1843" />
+        <entry filesetId="1573" />
+        <entry filesetId="1861" />
+        <entry filesetId="7717" />
+        <entry filesetId="7965" />
+        <entry filesetId="7967" />
+        <entry filesetId="7971" />
+      </exclude>
+      <variables>
+        <variable name="32-BIT-INSTALLER" value="false" />
+        <variable name="JAVAFX_NATIVE_ACCESS_MODULES" value=",javafx.graphics,javafx.media,javafx.web" />
+      </variables>
+      <jreBundle platform="linux-aarch64">
+        <modules>
+          <module name="javafx.base" />
+          <module name="javafx.controls" />
+          <module name="javafx.graphics" />
+          <module name="javafx.media" />
+          <module name="javafx.swing" />
+          <module name="javafx.web" />
+          <module name="jdk.jdi" />
+        </modules>
+      </jreBundle>
     </unixInstaller>
     <macosArchive name="macOS x64 Single Bundle Archive" id="7975" mediaFileName="SoapUI-x64-${compiler:VERSION_NUMBER}" includeAllDownloadableComponents="false" volumeName="SoapUI-x64-${compiler:sys.version}" launcherId="7979" executeSetupApp="true" setupAppId="7981" setupLaunchInNewProcess="true">
       <exclude>
